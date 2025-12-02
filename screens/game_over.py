@@ -36,7 +36,6 @@ def game_over(screen, text_font, title_font, score, game_over_screen=True):
             
 
             if event.type == pg.KEYDOWN:
-                    
                if event.key == pg.K_RETURN:
                      # Lógica para guardar la puntuación
                   if player_name and not score_saved:
@@ -54,7 +53,7 @@ def game_over(screen, text_font, title_font, score, game_over_screen=True):
                     
                else:
                   # Limitar la longitud del nombre y aceptar solo caracteres alfanuméricos y espacios
-                  if len(player_name) < 15 and event.unicode.isalnum() or event.unicode == ' ':
+                  if len(player_name) < 10 and event.unicode.isalnum() or event.unicode == ' ':
                         player_name += event.unicode
             
 
@@ -63,32 +62,32 @@ def game_over(screen, text_font, title_font, score, game_over_screen=True):
 
       screen.fill((0, 0, 0))
 
-      # DRAW TITLE
+      # titulo
       rendered_title = title_font.render(title_text, True, cons.RED)
       screen.blit(rendered_title, (screen.get_width() // 2 - rendered_title.get_width() // 2, 100))
       
-      # DRAW SCORE
+      # puntaje
       rendered_score = text_font.render(score_text, True, (255, 255, 255))
       screen.blit(rendered_score, (screen.get_width() // 2 - rendered_score.get_width() // 2, 250))
 
-      # Dibujar mensaje "Introduce tu nombre:"
+      # Dibuja mensaje "Introduce tu nombre:"
       prompt_surf = text_font.render(input_prompt, True, (255, 255, 255))
       screen.blit(prompt_surf, (input_box.x - 500 , input_box.y + 10))
 
-      # Dibujar la caja de entrada de texto
+      # Dibuja la caja de entrada de texto
       txt_surface = text_font.render(player_name, True, (255, 255, 255))
+
       # Ajustar el ancho de la caja si el texto es muy largo
       width = max(200, txt_surface.get_width() + 30)
       input_box.w = width
         
-      # Blit (Dibujar) el texto en la caja
+      # Dibuja el texto en la caja
       screen.blit(txt_surface, (input_box.x + 20, input_box.y + 5))
 
-      # Dibujar el rectángulo de la caja
-      
+      # Dibuja el rectángulo de la caja
       pg.draw.rect(screen, box_color, input_box, 2)
 
-      # Dibujar mensaje de continuación
+      # Dibuja mensaje de continuar
       if not score_saved:
             continue_surf = text_font.render(continue_text, True, (200, 200, 200))
       else:

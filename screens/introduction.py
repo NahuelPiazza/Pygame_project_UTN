@@ -12,12 +12,10 @@ def introduction(screen, text_font, title_font):
     title_text = "¡¡ LA ULTIMA ESPERANZA !!"
     screen.blit(background_introduction, (0, 0))
     run = True
-
-    # ----- lines height -----
     line_height = 40
 
     while run:
-        # ----- read text -----
+      
         with open('assets/intro_text.txt', 'r', encoding='utf-8') as file:
             lines = file.readlines()
         

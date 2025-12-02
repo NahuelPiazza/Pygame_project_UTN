@@ -2,23 +2,33 @@ import sys
 
 import pygame as pg
 
-from screens import main_menu, introduction, ranking_screen, game_over, in_game, credits
-from Utils import functions,constants
+from screens import (
+    main_menu,
+    introduction,
+    ranking_screen,
+    game_over,
+    win_screen,
+    in_game,
+    credits,
+)
+from Utils import functions, constants
 
 pg.init()
 pg.font.init()
 pg.mixer.init()
 
-# < --------------------- seteamos ancho y alto de pantalla --------------------- >
+# < ------------------- seteamos ancho y alto de pantalla ------------------ >
 
-screen = pg.display.set_mode((constants.DISPLAY_WIDTH, constants.DISPLAY_HEIGTH))
+screen = pg.display.set_mode(
+    (constants.DISPLAY_WIDTH,
+     constants.DISPLAY_HEIGTH))
 
-# < --------------------- colocamos el icono y titulo de la ventana --------------------- >
+# < --------- colocamos el icono y titulo de la ventana ------------ >
 
 pg.display.set_icon(pg.image.load(constants.ICON_PATH).convert())
 pg.display.set_caption("Galaxnoid!")
 
-# < --------------------- Definir fuentes para los elementos --------------------- >
+# < ------------- Definir fuentes para los elementos ----------- >
 
 gral_text_font = pg.font.Font(constants.FONT_PATH, 25)
 intro_text_font = pg.font.Font(constants.FONT_PATH, 14)
@@ -29,18 +39,38 @@ game_over_font = pg.font.Font(constants.FONT_PATH, 20)
 
 # < --------------------- contenedores Botones del menú ------------------- >
 
-start_button = pg.Rect(constants.DISPLAY_WIDTH // 2 - 100 , constants.DISPLAY_HEIGTH // 2 - 110 , 250, 80)
-ranking_button = pg.Rect(constants.DISPLAY_WIDTH // 2 - 110, constants.DISPLAY_HEIGTH // 2 + 15, 250, 80)
-exit_button = pg.Rect(constants.DISPLAY_WIDTH // 2 - 102, constants.DISPLAY_HEIGTH // 2 + 230, 250, 80)
-credits_button = pg.Rect(constants.DISPLAY_WIDTH // 2 - 110, constants.DISPLAY_HEIGTH // 2 + 135, 250, 80)
+start_button = pg.Rect(
+    constants.DISPLAY_WIDTH // 2 - 100,
+    constants.DISPLAY_HEIGTH // 2 - 110,
+    250,
+    80)
+ranking_button = pg.Rect(
+    constants.DISPLAY_WIDTH // 2 - 110,
+    constants.DISPLAY_HEIGTH // 2 + 15,
+    250,
+    80)
+exit_button = pg.Rect(
+    constants.DISPLAY_WIDTH // 2 - 102,
+    constants.DISPLAY_HEIGTH // 2 + 230,
+    250,
+    80)
+credits_button = pg.Rect(
+    constants.DISPLAY_WIDTH // 2 - 110,
+    constants.DISPLAY_HEIGTH // 2 + 135,
+    250,
+    80)
 volume_button = pg.Rect(15, 690, 50, 50)
 
-# < --------------------- cargar y escalar imagenes botones --------------------- >
+# < ---------- cargar y escalar imagenes botones ---------- >
 
 menu_button = pg.image.load(constants.MENU_BUTTON_PATH).convert_alpha()
-menu_button = pg.transform.scale(menu_button, (constants.DISPLAY_WIDTH // 2 - 150 , constants.DISPLAY_HEIGTH // 2 - 290))
+menu_button = pg.transform.scale(
+    menu_button,
+    (constants.DISPLAY_WIDTH // 2 - 150,
+     constants.DISPLAY_HEIGTH // 2 - 290))
 
-# << ------------------------------------------------------------- bucle principal del juego ------------------------------------------------------------- >>
+# << ----------- bucle principal del juego ------------ >>
+
 
 def main():
 
@@ -54,11 +84,10 @@ def main():
     intro_music_playing = False
     is_volume_on = True
 
-
-    # --------------------- musica del menu ---------------------
+    # --------------------- musica ---------------------
 
     functions.activeate_music_menu()
-    
+
     # --------------------- sonido botones ---------------------
 
     button_sound = pg.mixer.Sound(constants.BUTTON_SOUND_PATH)
@@ -67,17 +96,15 @@ def main():
     # --------------------- bucle principal del juego ---------------------
 
     while run:
-        
+
         clock.tick(60)  # Limitar a 60 FPS
-        
 
         # entrega la lista de eventos que pueden ocurrir en el juego
         for event in pg.event.get():
             # si el tipo de evento coincide con el evento de salir
             if event.type == pg.QUIT:
-                run = False # Salir del juego  
+                run = False  # Salir del juego
 
-        
             # -------------- funcionalidad botones del menu --------------
             elif event.type == pg.MOUSEBUTTONDOWN and mostra_menu:
                 mouse_pos = pg.mouse.get_pos()
@@ -85,12 +112,11 @@ def main():
                 if start_button.collidepoint(mouse_pos):
                     pg.mixer.music.stop()
                     button_sound.play()
-                    mostra_menu = False # Iniciar el juego
+                    mostra_menu = False  # Iniciar el juego
 
                 elif exit_button.collidepoint(mouse_pos):
                     button_sound.play()
-                    run = False # Salir del juego 
-
+                    run = False  # Salir del juego
 
                 elif volume_button.collidepoint(mouse_pos):
                     is_volume_on = not is_volume_on
@@ -115,10 +141,10 @@ def main():
                                 if event.key == pg.K_f:
                                     waiting_for_f = False
 
-
                 elif ranking_button.collidepoint(mouse_pos):
                     button_sound.play()
-                    ranking_screen.draw_ranking(screen, title_font, gral_text_font)
+                    ranking_screen.draw_ranking(
+                        screen, title_font, gral_text_font)
                     pg.display.flip()
                     waiting_for_space = True
 
@@ -132,56 +158,70 @@ def main():
                             elif event.type == pg.KEYDOWN:
                                 if event.key == pg.K_SPACE:
                                     waiting_for_space = False
-                    
 
-            
         # --------------- lógica para mostrar pantallas --------------
-
 
         # ------ menú principal ------
 
         if mostra_menu:
-            main_menu.draw_menu(title_font, border_font, menu_button, start_button, credits_button, exit_button, ranking_button, volume_button, is_volume_on )
-        
+            main_menu.draw_menu(
+                title_font,
+                border_font,
+                menu_button,
+                start_button,
+                credits_button,
+                exit_button,
+                ranking_button,
+                volume_button,
+                is_volume_on)
+
         else:
 
-        # ------ introducción al juego ------
+            # ------ introducción al juego ------
 
             if introducction and not intro_music_playing:
                 pg.mixer.music.load(constants.INTRO_MUSIC_PATH)
-                pg.mixer.music.play(-1)     
-                state = introduction.introduction(screen, intro_text_font, gral_text_font)
+                pg.mixer.music.play(-1)
+                state = introduction.introduction(
+                    screen, intro_text_font, gral_text_font)
                 introducction = state
-                
+
             else:
 
-        # ------ juego principal ------
+                # ------ juego principal ------
 
                 if not game_music_playing:
                     pg.mixer.music.load(constants.GAME_MUSIC_PATH)
                     pg.mixer.music.set_volume(0.2)
-                    pg.mixer.music.play(-1)  
+                    pg.mixer.music.play(-1)
                     game_music_playing = True
 
-                final_state = in_game.game(gral_text_font,intro_text_font)
+                final_state = in_game.game(gral_text_font, intro_text_font)
                 puntaje = final_state[2]
 
-                if final_state[0] == True:  # game_over_screen
+                if final_state[0]:  # game_over_screen
                     pg.mixer.music.stop()
-                    game_over.game_over(screen,game_over_font, title_font, puntaje)
+                    game_over.game_over(
+                        screen, game_over_font, title_font, puntaje)
                     game_music_playing = False
                     mostra_menu = True
                     introducction = True
                     functions.activeate_music_menu()
-                    
 
-                elif final_state[1] == True:  # win_screen
+                elif final_state[1]:  # win_screen
+                    pg.mixer.music.stop()
+                    win_screen.win(
+                        screen, gral_text_font, title_font, puntaje)
+                    mostra_menu = True
+                    introducction = True
+                    game_music_playing = False
+                    functions.activeate_music_menu()
+                else: # ---------------- volviste desde PAUSE → volver al menú sin perder
                     pg.mixer.music.stop()
                     mostra_menu = True
                     introducction = True
                     game_music_playing = False
                     functions.activeate_music_menu()
-                    
 
         # actualiza la pantalla
         pg.display.flip()

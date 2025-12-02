@@ -43,10 +43,10 @@ def draw_menu(title_font, border_font, menu_button,start_button,credits_button, 
     screen.blit(title_text, (screen.get_width() // 2 - title_text.get_width() // 2 + 5, screen.get_height() // 2 - 300))
 
     #colocamos imagen de boton
-    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 - 150))
-    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 - 30))
-    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 + 90))
-    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 + 210))
+    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 - 150)) # start
+    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 - 30)) # ranking
+    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 + 90)) # credits
+    screen.blit(menu_button, (screen.get_width() // 2 - title_text.get_width() // 2 + 150, screen.get_height() // 2 + 210)) # exit
 
     # dibuja el boton de volumen
     if is_volume_on:
@@ -54,7 +54,7 @@ def draw_menu(title_font, border_font, menu_button,start_button,credits_button, 
     else:
         screen.blit(volume_off, (volume_button.x, volume_button.y))
     
-    # dibuja el texto de los botones y los pega (REVISAR LOS VALORES --> ######## REDUCIR CODIGO ########)
+    # dibuja el texto de los botones y los pega
     screen.blit(text_start_button, (start_button.x + (start_button.width - text_start_button.get_width()) // 2 - 20 , start_button.y + (start_button.height - text_start_button.get_height()) // 2 - 30 ))
     screen.blit(text_exit_button, (exit_button.x + (exit_button.width - text_exit_button.get_width()) // 2 - 20, exit_button.y + (exit_button.height - text_exit_button.get_height()) // 2 -10))
     screen.blit(text_ranking_button, (ranking_button.x + (ranking_button.width - text_ranking_button.get_width()) // 2 - 20 , ranking_button.y + (ranking_button.height - text_ranking_button.get_height()) // 2 - 35))
